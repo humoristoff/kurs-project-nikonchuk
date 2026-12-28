@@ -186,7 +186,7 @@ void FitnessClubApp::run() {
     while (true) {
         view_->clear();
         view_->drawMainMenu(pricing_->getPolicyName());
-        int cmd = readIntInRange("olymp> Выберите действие [1-9]: ", 1, 9);
+        int cmd = readIntInRange("Выберите действие [1-9]: ", 1, 9);
         if (cmd == 9) {
             view_->showNotice("Работа приложения «Фитнес-клуб» завершена.");
             break;
