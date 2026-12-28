@@ -13,7 +13,10 @@ private:
     static size_t utf8Length(const std::string& s);
     static std::string padCell(const std::string& s, size_t width);
     static std::string makeLine(const std::string& unit, size_t count);
-    void drawRow(const std::string& content, size_t innerWidth, WORD frameColor);
+    void drawFilledBar(const std::string& text, size_t width, WORD color);
+    void drawTwoColRow(const std::string& leftKey, const std::string& leftLabel,
+                       const std::string& rightKey, const std::string& rightLabel,
+                       size_t colW);
 
 public:
     ColorTerminalView();

@@ -74,6 +74,7 @@ void FitnessClubApp::pauseScreen() {
 }
 
 void FitnessClubApp::handleAddMemberDialog() {
+    view_->clear();
     view_->drawBanner("РЕГИСТРАЦИЯ КЛИЕНТА ИЛИ ТРЕНЕРА");
     std::cout << "  1. Зарегистрировать нового клиента\n";
     std::cout << "  2. Добавить нового тренера\n";
@@ -109,6 +110,7 @@ void FitnessClubApp::handleAddMemberDialog() {
 }
 
 void FitnessClubApp::handleMembershipDialog() {
+    view_->clear();
     view_->drawBanner("ОФОРМЛЕНИЕ И СМЕНА АБОНЕМЕНТА");
     int clientId = readIntInRange("Введите ID клиента (0 - отмена): ", 0, 10000);
     if (clientId == 0) {
@@ -129,6 +131,7 @@ void FitnessClubApp::handleMembershipDialog() {
 }
 
 void FitnessClubApp::handleSessionDialog() {
+    view_->clear();
     view_->drawBanner("ЗАПИСЬ НА ЗАНЯТИЕ И УПРАВЛЕНИЕ РАСПИСАНИЕМ");
     std::cout << "  1. Записать клиента на занятие\n";
     std::cout << "  2. Отметить занятие как проведенное\n";
@@ -169,6 +172,7 @@ void FitnessClubApp::handleSessionDialog() {
 }
 
 void FitnessClubApp::handlePricingSwitchDialog() {
+    view_->clear();
     view_->drawBanner("ВЫБОР ПОЛИТИКИ ЦЕНООБРАЗОВАНИЯ");
     std::cout << "  1. Базовый прайс (без скидок)\n";
     std::cout << "  2. Клубная лояльность (скидка 5% за каждые 50 баллов, до -20%)\n\n";
@@ -182,21 +186,24 @@ void FitnessClubApp::run() {
     while (true) {
         view_->clear();
         view_->drawMainMenu(pricing_->getPolicyName());
-        int cmd = readIntInRange("Выберите пункт меню (1-9): ", 1, 9);
+        int cmd = readIntInRange("olymp> Выберите действие [1-9]: ", 1, 9);
         if (cmd == 9) {
             view_->showNotice("Работа приложения «Фитнес-клуб» завершена.");
             break;
         }
         switch (cmd) {
             case 1:
+                view_->clear();
                 view_->drawClients(db_.getClientsByActivity(), *pricing_);
                 pauseScreen();
                 break;
             case 2:
+                view_->clear();
                 view_->drawTrainers(db_.getTrainers());
                 pauseScreen();
                 break;
             case 3:
+                view_->clear();
                 view_->drawSchedule(db_.getSessions(), db_);
                 pauseScreen();
                 break;
@@ -210,6 +217,7 @@ void FitnessClubApp::run() {
                 handleSessionDialog();
                 break;
             case 7:
+                view_->clear();
                 view_->drawAnalytics(db_.computeSummary(), db_.getHalls(), pricing_->getPolicyName());
                 view_->drawAuditLog(auditLog_.getEntries());
                 pauseScreen();
